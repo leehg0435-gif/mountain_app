@@ -1,0 +1,49 @@
+/* Keep a neutral, readable page when scripting is unavailable. */
+html:not([data-result="success"]) .success,
+html:not([data-result="expired"]) .expired,
+html:not([data-result="failure"]) .failure,
+html:not([data-result="neutral"]) .neutral,
+html[data-result="success"] .retry{display:none}
+html[data-result="expired"]{--accent:#9f5705}
+html[data-result="failure"]{--accent:#ad4737}
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;background:linear-gradient(165deg,#eef7ed,#f9faf5 60%);line-height:1.65}
+.confirmation{width:min(470px,100vw - 32px);padding:32px 0}
+header{display:flex;gap:10px;align-items:center;justify-content:center;font-size:23px;letter-spacing:-.06em;font-weight:750;color:#15483e;margin-bottom:22px}
+header img{border-radius:13px}
+main{background:white;border-radius:28px;box-shadow:0 12px 40px #193d3012;overflow:hidden;outline:1px solid #dfebe5}
+.summit{height:132px;background:#e1f3eb;overflow:hidden;position:relative}
+.summit img{position:absolute;right:0;bottom:0;height:118%;width:auto}
+.message{padding:0 6%;text-align:center}
+.seal{background:var(--accent,var(--green));color:white;width:70px;height:70px;border-radius:50%;border:5px solid white;display:grid;place-items:center;margin:-35px auto 12px;position:relative}
+h1{font-size:clamp(22px,5.75vw,29px);line-height:1.4;letter-spacing:-.055em;text-wrap:balance}
+.summary{margin:12px auto 0;color:#44665e;max-width:31ch;text-wrap:balance}
+.instructions{margin:22px 6% 6%}
+.steps{padding:19px 21px;background:#f0f6f2;border-radius:17px;font-size:16px}
+.steps li{padding-left:35px;margin-top:12px}
+.steps li:first-child{margin-top:0}
+.steps li:before{color:#fff;background:var(--green);width:24px;height:24px;line-height:24px;font-size:13px}
+.retry,.caution{margin:16px auto 0;font-size:15px;color:#3b5c51}
+.caution{background:#fff5df;color:#764717;margin-inline:6%;padding:14px;border-radius:13px}
+.safety{color:#48665c;font-size:14px;display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:20px auto 0;line-height:1.5}
+.safety svg{flex-shrink:0;margin-top:2px}
+@media(max-width:470px),(max-height:750px){
+ .confirmation{padding:20px 0}
+ header{margin-bottom:16px;font-size:21px}
+ header img{width:36px;height:36px}
+ .summit{height:104px}
+ .seal{width:60px;height:60px;margin-top:-30px}
+ .seal svg{width:30px}
+ .summary{margin-top:8px}
+ .instructions{margin:18px 5% 6%}
+ .steps{padding:16px;font-size:15px}
+ .steps li{padding-left:30px}
+ .steps li:before{width:22px;height:22px;line-height:22px}
+ .retry{font-size:14px}
+ .safety{font-size:13px;max-width:94%;margin-top:16px}
+}
+@media(max-width:360px){
+ .summit{height:84px}
+ .steps{padding:12px}
+ .summary br{display:none}
+ .safety{max-width:25ch}
+}
